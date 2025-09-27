@@ -1,0 +1,33 @@
+from selenium.webdriver import Keys
+from seleniumbase import SB
+
+with SB(uc=True) as sb:
+    sb.open("https://www.google.com/gmail/about/")
+    sb.maximize_window()
+    sb.reload()
+    sb.click('a[data-action="sign in"]')
+    sb.type('input[type="email"]', "targetemailbox@gmail.com")
+    sb.click('button:contains("Next")')
+    sb.sleep(10)
+    sb.type('input[type="password"]', "targetemailpassword")
+    sb.click('button:contains("Next")')
+    sb.sleep(5)
+
+    count = 0
+    while count < 10000:
+        sb.click('div[class="T-I T-I-KE L3"]')
+        sb.sleep(3)
+        sb.type('input[aria-label="To recipients"]', "toemailBox@gmail.com")
+        sb.sleep(2)
+        subject = "Email 1004 : {}".format(count)
+        sb.type('input[name="subjectbox"]', subject)
+        sb.sleep(2)
+        sb.type('div[class="Am aiL Al editable LW-avf tS-tW"]', "This is a test email, Enjoy")
+        sb.sleep(2)
+        # Click Upload
+        # sb.click('input[name="Filedata"]').send_keys(r"fuileUploadLocation")
+        # sb.sleep(5)
+        # send
+        sb.click('div[class="T-I J-J5-Ji aoO v7 T-I-atl L3')
+        count += 1
+        sb.sleep(5)
